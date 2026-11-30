@@ -1,0 +1,26 @@
+/* Additive music controls: original BlockHaven styles remain untouched. */
+.music-menu-wrap {position:relative; display:inline-flex; align-items:center; flex-shrink:0}
+.music-popover[hidden] {display:none!important}
+.music-popover {
+ position:absolute; right:0; top:calc(100% + 12px); z-index:180;
+ width:min(330px, calc(100vw - 24px)); padding:16px;
+ color:#eff6e9; background:#1c2920; border:2px solid #729150;
+ border-radius:13px; box-shadow:0 20px 55px rgba(0,0,0,.65);
+ font:14px/1.5 system-ui,-apple-system,sans-serif;
+}
+.music-popover strong{font-size:15px; display:block; margin-bottom:10px}
+.music-field-label,.music-volume-label{display:block; color:#e6eee1; font-weight:700; margin:8px 0 5px}
+#musicTrack{display:block; width:100%; padding:10px 8px; background:#111b14;
+ color:#f7f7f5; border:1px solid #6b8a5b; border-radius:8px;
+ font:inherit; max-width:100%;}
+.music-buttons{display:grid; grid-template-columns:1fr auto; gap:9px; margin:12px 0}
+.music-buttons button{border-radius:8px; padding:10px; cursor:pointer; font:700 14px system-ui,-apple-system,sans-serif}
+.music-play{background:#a0ce65; color:#192916; border:2px solid #c6ed9b}
+.music-next{background:#344f39; color:#fff; border:2px solid #799568}
+.music-buttons button:hover{filter:brightness(1.08)}
+.music-volume-label{display:flex; justify-content:space-between; gap:10px}
+#musicVolume{width:100%; min-height:27px; accent-color:#b4d975; cursor:pointer; display:block}
+.music-status{margin:9px 0 5px; color:#eedea3; min-height:2.2em}
+.music-popover small{display:block; color:#cedbc7; line-height:1.4}
+#musicMenuBtn[aria-expanded="true"]{outline:2px solid #a5d376}
+@media(max-width:650px){.music-popover{position:fixed; top:80px; right:12px;}}

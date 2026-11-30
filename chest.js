@@ -69,6 +69,7 @@
    const crash=$('#crashOverlay');
    crash.hidden=false;crash.classList.remove('is-ended');crash.classList.add('is-exploding');
    document.body.classList.add('boom-shake');
+   window.BlockHavenMusic?.pauseForFinale?.();
    sounds()?.stopIdle?.();sounds()?.stopAll?.();
    // One combined OGG file: old explosion, pause, Steve's old hurt sound.
    // Browser audio is initiated inside the button click (works more reliably on phones).

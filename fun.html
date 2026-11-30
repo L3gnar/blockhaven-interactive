@@ -8,7 +8,7 @@
 <meta content="BlockHaven SMP: Minecraft Lovers MIS 3200 Questions 2 and 4 interactive query explorer, based on final report results." name="description"/>
 <title>BlockHaven SMP — Query Explorer</title>
 <link href="style.css" rel="stylesheet"/><link href="fun.css" rel="stylesheet"/>
-<link href="theme.css" rel="stylesheet"/><link href="luanti.css" rel="stylesheet"/><link rel="stylesheet" href="chest.css"/></head>
+<link href="theme.css" rel="stylesheet"/><link href="luanti.css" rel="stylesheet"/><link rel="stylesheet" href="chest.css"/><link rel="stylesheet" href="music.css"/></head>
 <body class="fun-mode">
 <div aria-hidden="true" class="world-grid"></div>
 <header class="site-header">
@@ -21,6 +21,26 @@
 </nav>
 <a class="header-btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">◼ Reliable mode</a>
 <button aria-pressed="false" class="header-btn" id="toggleSfx" type="button">♪ Sounds off</button>
+<div class="music-menu-wrap">
+  <button class="header-btn" id="musicMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="musicPopover">♫ Music</button>
+  <div class="music-popover" id="musicPopover" hidden>
+    <strong>BlockHaven soundtrack</strong>
+    <label class="music-field-label" for="musicTrack">Choose a track</label>
+    <select id="musicTrack" aria-label="Choose music track">
+      <option value="minecraft">Minecraft — C418 (4:14)</option>
+      <option value="sweden">Sweden — C418 (3:36)</option>
+    </select>
+    <div class="music-buttons">
+      <button class="music-play" id="musicPlayBtn" type="button" aria-pressed="false">▶ Play</button>
+      <button class="music-next" id="musicNextBtn" type="button" aria-label="Skip to next soundtrack">Next ♫</button>
+    </div>
+    <label class="music-volume-label" for="musicVolume">Music volume <span id="musicVolumeText">18%</span></label>
+    <input id="musicVolume" type="range" min="0" max="100" step="1" value="18" aria-label="Music volume"/>
+    <p class="music-status" id="musicStatus" role="status" aria-live="polite">Tap Play to start the soundtrack.</p>
+    <small>The tracks cycle automatically. Music and game sounds have separate controls. TNT finale pauses music.</small>
+  </div>
+</div>
+<audio id="blockhavenMusic" preload="none" aria-label="Background soundtrack"></audio>
 <button class="header-btn" id="presentBtn" type="button">☷ Speaker notes</button>
 </header>
 <main>
@@ -68,6 +88,7 @@
 <footer><span>▦ BLOCKHAVEN SMP</span><span>Q2 / Q4 RESULTS · MINECRAFT LOVERS</span><span>Works offline · No login or backend</span><span><a href="https://github.com/luanti-org/minetest_game" rel="noopener noreferrer" target="_blank">Luanti asset credits</a></span></footer>
 <script src="data.js"></script><script src="app.js"></script><script src="items.js"></script><script src="sounds.js"></script>
 <script src="notes.js"></script>
+<script src="music.js"></script>
 <script src="chest.js"></script>
 </body>
 </html>

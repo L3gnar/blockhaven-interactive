@@ -1,13 +1,38 @@
-BLOCKHAVEN — SPEAKER NOTES BUTTON FIX
+BLOCKHAVEN — TWO-TRACK SOUNDTRACK (PHONE UPLOAD PATCH)
 
-These two JavaScript files correct the Speaker notes action button so it matches the selected notes section.
+Use this patch only in your experimental blockhaven-interactive repository.
+It assumes you already have the finale/chest/villager site installed.
+It also includes the music feature so you do NOT need any earlier music patch.
 
-For blockhaven-interactive on GitHub Pages:
-1. Open the root of your blockhaven-interactive GitHub repository.
-2. Upload the NEW app.js and notes.js, replacing the same-named files.
-3. Commit changes.
-4. Open https://l3gnar.github.io/blockhaven-interactive/ and refresh. If old behavior persists, try a private tab / hard refresh.
-5. Open Speaker notes. Tap ERD, then use Open Database Chest; tap Query 2, then Open Query 2, etc.
+UPLOAD TO REPOSITORY ROOT (same level as your current index.html):
+- index.html     REPLACE
+- fun.html       REPLACE
+- chest.js       REPLACE (pauses soundtrack for the TNT finale)
+- music.js       ADD
+- music.css      ADD
 
-You do NOT need to re-upload the images, HTML, CSS or audio files.
-The 404 finale and all sounds remain unchanged.
+UPLOAD INSIDE assets/sounds/: 
+- background_music.mp3   (Minecraft)
+- sweden.mp3             (Sweden)
+
+Do not replace app.js or notes.js — that preserves your speaker-notes fix.
+Do not delete your other assets or sounds.
+
+USE:
+At your deployed site, click ♫ Music → select track → Play.
+The tracks auto-cycle Minecraft → Sweden → Minecraft when each ends.
+The Next button skips forward, and the volume slider controls music only.
+Effects (XP, chest, villager) play on top, if Sounds is enabled.
+The TNT/404 finale pauses the music, and it stays stopped after Respawn.
+Switching to a different HTML page (Fun/Reliable) stops the music;
+press Play again there.
+
+QA:
+Check the new CSS and JS files are at repository root, and both MP3s
+are exactly in assets/sounds. Use your phone's private tab to clear cache.
+
+RIGHTS:
+These user-provided recordings are copyrighted C418 music. Converting
+or packaging them does not grant permission to redistribute them on a
+public GitHub website. Only upload if you have rights to publish them;
+otherwise use appropriately licensed alternatives or keep music local.
