@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlockHaven SMP – Interactive Project Site</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-card pixel-panel">
+      <div id="chest" class="chest" aria-hidden="true">
+        <div class="chest-lid"></div>
+        <div class="chest-body"></div>
+        <div class="chest-lock"></div>
+      </div>
+      <h1>Opening the BlockHaven database chest…</h1>
+      <p>Loading players, trades, plots, and coins.</p>
+      <div class="loading-bar"><span id="loadingBarFill"></span></div>
+      <p class="muted small">Fun intro for class. The website still works fine if sounds are off.</p>
+      <button id="enterBtn" class="btn primary hidden">Enter BlockHaven</button>
+    </div>
+  </div>
+
+  <header class="site-header block-bg">
+    <div class="brand">
+      <div class="brand-icon">▦</div>
+      <div>
+        <div class="eyebrow">Minecraft Lovers · MIS 3200</div>
+        <h1>BlockHaven SMP</h1>
+        <p class="tagline">A player-style view of our database results</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="soundToggle" class="btn">🔊 Sounds: Off</button>
+      <button id="modeToggle" class="btn">Reliable Mode</button>
+    </div>
+  </header>
+
+  <nav class="top-nav">
+    <button class="nav-link active" data-target="home">Home</button>
+    <button class="nav-link" data-target="client">Client & Questions</button>
+    <button class="nav-link" data-target="erd">ERD</button>
+    <button class="nav-link" data-target="q2">Query 2</button>
+    <button class="nav-link" data-target="q4">Query 4</button>
+    <button class="nav-link" data-target="sandbox">Trade Lab</button>
+    <button class="nav-link" data-target="recommendations">Recommendations</button>
+    <button class="nav-link" data-target="notes">Team Notes</button>
+    <button class="nav-link" data-target="qa">Q&A</button>
+  </nav>
+
+  <main>
+    <section id="home" class="panel page active-page">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow bright">Server analytics / Final project</div>
+          <h2>From Minecraft trades to <span class="accent">meaningful insights</span></h2>
+          <p>This site turns our presentation into a player-friendly interface: explore our client, see the ERD, view the two selected SQL queries, test a hypothetical trade, and review recommendations for BlockHaven SMP.</p>
+          <div class="hero-actions">
+            <button class="btn primary goto" data-target="q4">Explore Query 4</button>
+            <button class="btn secondary goto" data-target="q2">Explore Query 2</button>
+            <button class="btn secondary goto" data-target="sandbox">Try a sample trade</button>
+            <button id="xpBtn" class="btn tertiary">Collect XP</button>
+          </div>
+        </div>
+        <div class="scoreboard pixel-panel">
+          <h3>Live Snapshot from Our Report</h3>
+          <div class="score-card gold">
+            <div class="label">Top Trader · Q2</div>
+            <div class="value">24 trades</div>
+            <div class="sub">BlockBaron</div>
+          </div>
+          <div class="score-card emerald">
+            <div class="label">Top Balance · Q4</div>
+            <div class="value">34,211 coins</div>
+            <div class="sub">BlockBaron</div>
+          </div>
+          <div class="notice">These values come from our report snapshot, not a live database connection.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="client" class="panel page">
+      <h2>Client and Business Questions</h2>
+      <div class="card-grid two">
+        <article class="pixel-panel">
+          <h3>Our Client</h3>
+          <p><strong>Alex Morgan</strong> owns <strong>BlockHaven SMP</strong>, a Minecraft survival multiplayer server where players build towns, claim plots, trade items, and complete quests.</p>
+          <p>He needs a database to organize player activity, land ownership, item inventory, and trade transactions.</p>
+        </article>
+        <article class="pixel-panel">
+          <h3>Why the Database Matters</h3>
+          <ul>
+            <li>Track which items are most important in the economy</li>
+            <li>Identify the most active traders</li>
+            <li>Monitor land ownership and availability</li>
+            <li>See which players hold the most coins</li>
+          </ul>
+        </article>
+      </div>
+      <div class="pixel-panel">
+        <h3>Selected Questions for the Presentation</h3>
+        <div class="question-grid">
+          <div class="question-card q2-card">
+            <h4>Q2</h4>
+            <p>Who are the most active traders based on the number of trades completed?</p>
+          </div>
+          <div class="question-card q4-card">
+            <h4>Q4</h4>
+            <p>Which players have the highest coin balances after buying and selling items?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="erd" class="panel page">
+      <h2>Database Design / ERD</h2>
+      <div class="pixel-panel">
+        <p>This relational design supports player activity, land ownership, inventory, and trade analysis.</p>
+        <div class="erd-layout">
+          <div class="entity item">
+            <h3>Item</h3>
+            <ul><li>ItemID (PK)</li><li>ItemName</li><li>ItemCategory</li></ul>
+          </div>
+          <div class="entity inventory">
+            <h3>Inventory</h3>
+            <ul><li>InventoryID (PK)</li><li>PlayerID (FK)</li><li>ItemID (FK)</li><li>Quantity</li><li>LastUpdated</li></ul>
+          </div>
+          <div class="entity player">
+            <h3>Player</h3>
+            <ul><li>PlayerID (PK)</li><li>Username</li><li>CoinBalance</li><li>JoinDate</li></ul>
+          </div>
+          <div class="entity tradeitem">
+            <h3>TradeItem</h3>
+            <ul><li>TradeItemID (PK)</li><li>Quantity</li><li>UnitPrice</li><li>TradeID (FK)</li><li>ItemID (FK)</li></ul>
+          </div>
+          <div class="entity trade">
+            <h3>Trade</h3>
+            <ul><li>TradeID (PK)</li><li>TradeDate</li><li>TradeType</li><li>SalePrice</li><li>Status</li><li>BuyerID (FK)</li><li>SellerID (FK)</li></ul>
+          </div>
+          <div class="entity plot">
+            <h3>Plot</h3>
+            <ul><li>PlotID (PK)</li><li>Location</li><li>PurchaseDate</li><li>PurchasePrice</li><li>Status</li><li>PlayerID (FK)</li></ul>
+          </div>
+        </div>
+        <div class="legend">Player connects to Inventory, Plot, and Trade. TradeItem links trades to specific items.</div>
+      </div>
+    </section>
+
+    <section id="q2" class="panel page">
+      <h2>Query 2 — Most Active Traders</h2>
+      <div class="query-layout">
+        <div class="pixel-panel">
+          <h3>Player View</h3>
+          <div class="trade-ui">
+            <div class="villager-face">🧑‍🌾</div>
+            <div>
+              <p><strong>Question:</strong> Who trades the most?</p>
+              <p>We count how often each player appears in completed trades — as a buyer or a seller.</p>
+            </div>
+            <button id="villagerBtn" class="btn tertiary">Hear villager-ish hum</button>
+          </div>
+          <div class="score-table" id="q2Table"></div>
+        </div>
+        <div class="pixel-panel">
+          <h3>SQL</h3>
+<pre><code>WITH PlayerTrades AS (
+  SELECT BuyerID AS PlayerID, TradeID
+  FROM Trade
+  WHERE Status = 'Completed'
+  UNION ALL
+  SELECT SellerID AS PlayerID, TradeID
+  FROM Trade
+  WHERE Status = 'Completed'
+)
+SELECT p.PlayerID, p.Username,
+       COUNT(pt.TradeID) AS TotalTrades,
+       RANK() OVER (ORDER BY COUNT(pt.TradeID) DESC) AS TraderRank
+FROM Player p
+LEFT JOIN PlayerTrades pt
+  ON p.PlayerID = pt.PlayerID
+GROUP BY p.PlayerID, p.Username
+ORDER BY TotalTrades DESC, p.Username ASC;</code></pre>
+          <div class="callout"><strong>Checked by:</strong> Our team cross-checked the results against a separate count of completed buyer and seller participation.</div>
+          <div class="callout"><strong>What it means:</strong> BlockBaron leads with 24 completed trade participations, suggesting high engagement in the server economy.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="q4" class="panel page">
+      <h2>Query 4 — Highest Coin Balances</h2>
+      <div class="query-layout">
+        <div class="pixel-panel">
+          <h3>Leaderboard View</h3>
+          <div class="leaderboard" id="q4Table"></div>
+        </div>
+        <div class="pixel-panel">
+          <h3>SQL</h3>
+<pre><code>SELECT
+  PlayerID,
+  Username,
+  CoinBalance,
+  RANK() OVER (
+    ORDER BY CoinBalance DESC
+  ) AS CoinRank
+FROM Player
+ORDER BY CoinBalance DESC, Username ASC;</code></pre>
+          <div class="callout"><strong>Checked by:</strong> We ran <code>MAX(CoinBalance)</code> and got <strong>34,211</strong>, which matches BlockBaron.</div>
+          <div class="callout"><strong>Important:</strong> This query ranks the <em>current balances stored in Player</em>. It does <strong>not</strong> recalculate every past trade.</div>
+          <div class="callout"><strong>What it means:</strong> A small number of players hold a lot of coins, so Alex may want to monitor how currency is distributed in the server economy.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sandbox" class="panel page">
+      <h2>Trade Lab — What if a player buys something?</h2>
+      <p class="section-intro">This is a hypothetical simulation to help explain how coins move. It does not change the official report snapshots.</p>
+      <div class="query-layout sandbox-layout">
+        <div class="pixel-panel">
+          <h3>Trade With a Player</h3>
+          <label>Buyer (spends coins)
+            <select id="buyerSelect"></select>
+          </label>
+          <label>Seller (receives coins)
+            <select id="sellerSelect"></select>
+          </label>
+          <label>Price of item (coins)
+            <input id="priceInput" type="number" value="1000" min="1" step="1" />
+          </label>
+          <div class="button-row">
+            <button id="tradeBtn" class="btn primary">Complete hypothetical trade</button>
+            <button id="resetBtn" class="btn secondary">Reset sandbox</button>
+          </div>
+          <div id="tradeFlash" class="trade-flash hidden"></div>
+          <div class="hint">Tip: On desktop you can see the simulator and results side by side.</div>
+        </div>
+        <div class="pixel-panel">
+          <h3>How the balances would change</h3>
+          <div id="sandboxResults"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recommendations" class="panel page">
+      <h2>Business Recommendations</h2>
+      <div class="card-grid two">
+        <article class="pixel-panel">
+          <h3>Prioritize Most Traded Items</h3>
+          <p>Use diamonds, enchanted books, and iron ingots in events and rewards because they are already valuable in the player economy.</p>
+        </article>
+        <article class="pixel-panel">
+          <h3>Encourage Newer Players to Trade</h3>
+          <p>Host beginner-friendly trade events or easy quests so the economy is not dominated by only the most experienced players.</p>
+        </article>
+        <article class="pixel-panel">
+          <h3>Monitor Plot Availability</h3>
+          <p>Because many players are close to or already at the land limit, Alex should watch land distribution and expand available plots when needed.</p>
+        </article>
+        <article class="pixel-panel">
+          <h3>Monitor Coin Distribution</h3>
+          <p>Track top balances and trading activity to understand how coins move and when to add more ways to earn or spend them.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="notes" class="panel page">
+      <h2>Team Notes / Speaker Notes</h2>
+      <div class="card-grid two">
+        <article class="pixel-panel">
+          <h3>Client & Business Questions (1 min)</h3>
+          <p>Introduce Alex Morgan and BlockHaven SMP. Briefly explain that the database helps organize trading, land, inventory, and player coins. Mention the two selected questions: Q2 and Q4.</p>
+        </article>
+        <article class="pixel-panel">
+          <h3>Database Design / ERD (1.5 min)</h3>
+          <p>Explain that Player is the central table. Trade connects buyers and sellers. TradeItem tells us what items were included. Inventory and Plot support land ownership and stored items.</p>
+        </article>
+        <article class="pixel-panel">
+          <h3>Question 2 (2 min)</h3>
+          <p>We combine completed buyer and seller records, count participation for each player, then rank them. BlockBaron appears the most with 24 completed trade participations.</p>
+        </article>
+        <article class="pixel-panel">
+          <h3>Question 4 (2 min)</h3>
+          <p>We select each player's stored balance from the Player table, rank by highest balance, and verify the top result with MAX(CoinBalance). BlockBaron is first with 34,211 coins.</p>
+        </article>
+        <article class="pixel-panel full-span">
+          <h3>Business Recommendations (1.5 min)</h3>
+          <p>Recommend focusing on popular items, encouraging less-active players to trade, monitoring plot availability, and watching how coin balances are distributed among players.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="qa" class="panel page">
+      <h2>Q&A Support</h2>
+      <div class="qa-grid" id="qaGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>BlockHaven SMP · Minecraft Lovers · Q2 / Q4 Results</div>
+    <div>Works offline · No login or backend</div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

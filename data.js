@@ -1,0 +1,53 @@
+window.BLOCKHAVEN_DATA = {
+  q2: [
+    { rank: 1, playerId: 8, username: 'BlockBaron', totalTrades: 24 },
+    { rank: 2, playerId: 7, username: 'CaveCrafter', totalTrades: 21 },
+    { rank: 3, playerId: 5, username: 'EnchantedElla', totalTrades: 21 },
+    { rank: 4, playerId: 3, username: 'DiamondDuke', totalTrades: 20 },
+    { rank: 5, playerId: 1, username: 'CraftKing', totalTrades: 19 },
+    { rank: 6, playerId: 4, username: 'RedstoneRex', totalTrades: 18 },
+    { rank: 7, playerId: 2, username: 'MineMaster', totalTrades: 15 },
+    { rank: 8, playerId: 11, username: 'CreeperCarl', totalTrades: 14 }
+  ],
+  q4: [
+    { rank: 1, playerId: 8, username: 'BlockBaron', coins: 34211 },
+    { rank: 2, playerId: 7, username: 'CaveCrafter', coins: 32191 },
+    { rank: 3, playerId: 5, username: 'EnchantedElla', coins: 31808 },
+    { rank: 4, playerId: 3, username: 'DiamondDuke', coins: 31380 },
+    { rank: 5, playerId: 2, username: 'MineMaster', coins: 24247 },
+    { rank: 6, playerId: 1, username: 'CraftKing', coins: 23013 },
+    { rank: 7, playerId: 6, username: 'IronWolf', coins: 19337 },
+    { rank: 8, playerId: 4, username: 'RedstoneRex', coins: 18841 },
+    { rank: 9, playerId: 13, username: 'MossyMia', coins: 7791 },
+    { rank: 10, playerId: 10, username: 'PixelPanda', coins: 7157 },
+    { rank: 11, playerId: 19, username: 'DirtDigger', coins: 6652 },
+    { rank: 12, playerId: 20, username: 'CobbleCasey', coins: 5293 },
+    { rank: 13, playerId: 16, username: 'TorchTina', coins: 5120 },
+    { rank: 14, playerId: 88883, username: 'Exclude_MaxLimitFive', coins: 5000 },
+    { rank: 14, playerId: 88881, username: 'Exclude_TwoPlots', coins: 5000 },
+    { rank: 14, playerId: 1199, username: 'first_player', coins: 5000 },
+    { rank: 14, playerId: 88882, username: 'Include_ThreePlots', coins: 5000 },
+    { rank: 14, playerId: 99991, username: 'random_player', coins: 5000 },
+    { rank: 14, playerId: 999910, username: 'randomz_player', coins: 5000 },
+    { rank: 20, playerId: 11, username: 'CreeperCarl', coins: 4475 },
+    { rank: 21, playerId: 18, username: 'BeeBuddy', coins: 2994 },
+    { rank: 22, playerId: 15, username: 'RiverRider', coins: 2258 },
+    { rank: 23, playerId: 9, username: 'NewbieNora', coins: 2196 },
+    { rank: 24, playerId: 17, username: 'CloudCrafter', coins: 2046 },
+    { rank: 25, playerId: 12, username: 'OakBuilder', coins: 1563 },
+    { rank: 26, playerId: 992, username: 'ExactFour_Test', coins: 1000 },
+    { rank: 26, playerId: 993, username: 'MaxLimit_Test', coins: 1000 },
+    { rank: 26, playerId: 991, username: 'UnderLimit_Test', coins: 1000 },
+    { rank: 29, playerId: 14, username: 'StoneSam', coins: 594 }
+  ],
+  qa: [
+    { q: 'What does Query 4 do?', a: 'It ranks the current coin balances already stored in the Player table from highest to lowest.' },
+    { q: 'What does RANK() do?', a: 'It assigns positions based on the sort order. If players tie, they share the same rank.' },
+    { q: 'Why use ORDER BY CoinBalance DESC?', a: 'DESC sorts from highest to lowest, which is exactly what we need for finding the richest players.' },
+    { q: 'How do you know Query 4 is correct?', a: 'We verified the top balance separately with MAX(CoinBalance), and it matched BlockBaron’s 34,211.' },
+    { q: 'Does Query 4 recalculate every trade?', a: 'No. It reads the current balance stored in Player. It does not replay every trade transaction.' },
+    { q: 'What does Query 2 do?', a: 'It counts each player’s completed trade participation as a buyer or seller, then ranks the totals.' },
+    { q: 'Why use UNION ALL in Query 2?', a: 'Because a player can appear as a buyer or seller, and we want to count both roles before ranking.' },
+    { q: 'What is one useful recommendation?', a: 'Monitor coin distribution and consider adding more opportunities for earning or spending coins so the economy stays balanced.' }
+  ]
+};
