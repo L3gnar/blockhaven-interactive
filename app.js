@@ -104,7 +104,6 @@ function setup(){
  $('#resetSim').addEventListener('click',()=>{$('#simError').textContent='';$('#tradeFeedback').textContent='';$('#tradeFeedback').classList.remove('visible');initializeSandbox();});
  $('#presentBtn').addEventListener('click',()=>{$('#notesPanel').hidden=false;});
  $('#closeNotes').addEventListener('click',()=>{$('#notesPanel').hidden=true;});
- $('#showQ4').addEventListener('click',()=>{openQuery('q4');$('#notesPanel').hidden=true;document.querySelector('#queries').scrollIntoView({behavior:'smooth'});});
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')$('#notesPanel').hidden=true;});
 }
 setup();
