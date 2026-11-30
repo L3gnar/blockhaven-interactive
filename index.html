@@ -8,7 +8,7 @@
 <meta content="BlockHaven SMP: Minecraft Lovers MIS 3200 Questions 2 and 4 interactive query explorer, based on final report results." name="description"/>
 <title>BlockHaven SMP — Query Explorer</title>
 <link href="style.css" rel="stylesheet"/>
-<link href="theme.css" rel="stylesheet"/><link href="luanti.css" rel="stylesheet"/></head>
+<link href="theme.css" rel="stylesheet"/><link href="luanti.css" rel="stylesheet"/><link rel="stylesheet" href="chest.css"/></head>
 <body>
 <div aria-hidden="true" class="world-grid"></div>
 <header class="site-header">
@@ -28,7 +28,7 @@
 <div class="hero-grid">
 <div><h1>From Minecraft trades<br/>to <span>meaningful insights.</span></h1>
 <p class="lead">Explore the two SQL queries chosen for our class presentation: <strong>who trades the most</strong> and <strong>who holds the most coins.</strong></p>
-<div class="hero-actions"><a class="pixel-button main" href="#queries">Explore the queries <span>›</span></a><a class="pixel-button subtle" href="#simulator">Try a sample trade</a><button class="pixel-button subtle" id="burstXP" type="button">✦ Collect XP</button></div>
+<div class="hero-actions"><a class="pixel-button main" href="#queries">Explore the queries <span>›</span></a><a class="pixel-button subtle" href="#simulator">Try a sample trade</a><button class="pixel-button subtle" id="burstXP" type="button">✦ Collect XP</button><button class="pixel-button subtle" id="chestBtn" type="button">▥ Open database chest</button></div>
 </div>
 <div aria-hidden="true" class="hero-graphic"><div class="float-cube cube-a">◆</div><div class="float-cube cube-b">▦</div><div class="big-card"><span>BLOCKHAVEN</span><div class="pixel-coin">◆</div><b>TRADING HUB</b><small>DATABASE EXPLORER</small></div></div>
 </div>
@@ -61,9 +61,12 @@
 <button class="note-tab" data-note="q2" type="button">Query 2</button>
 <button class="note-tab active" data-note="q4" type="button">Query 4</button>
 <button class="note-tab" data-note="recs" type="button">Recommendations</button>
-</div><div aria-live="polite" class="team-notes-text" id="teamNotesText"></div><button class="pixel-button main full" id="showQ4" type="button">Open Q4</button></div>
+</div><div aria-live="polite" class="team-notes-text" id="teamNotesText"></div><button class="pixel-button main full" id="showQ4" type="button">Open Q4</button>
+<div class="finale-note"><p><b>After the last slide:</b> Optional TNT finale. Enable sounds in the top bar to hear the explosion and Steve's classic hurt sound.</p>
+<button class="pixel-button subtle full" type="button" id="endShowBtn" aria-label="Play TNT finale and show The End screen">🧨 End presentation · THE END</button></div></div>
 <footer><span>▦ BLOCKHAVEN SMP</span><span>Q2 / Q4 RESULTS · MINECRAFT LOVERS</span><span>Works offline · No login or backend</span><span><a href="https://github.com/luanti-org/minetest_game" rel="noopener noreferrer" target="_blank">Luanti asset credits</a></span></footer>
 <script src="data.js"></script><script src="app.js"></script><script src="items.js"></script><script src="sounds.js"></script>
 <script src="notes.js"></script>
+<script src="chest.js"></script>
 </body>
 </html>

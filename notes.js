@@ -13,10 +13,4 @@
     target.innerHTML=notes[button.dataset.note]||notes.q4;
   }));
   target.innerHTML=notes.q4;
-  document.querySelector('#chestBtn')?.addEventListener('click',()=>{
-    const target=document.querySelector('#queries');
-    target?.scrollIntoView({behavior:'smooth',block:'start'});
-    document.querySelector('#tabQ4')?.click();
-    document.dispatchEvent(new CustomEvent('blockhaven:item-select'));
-  });
 })();

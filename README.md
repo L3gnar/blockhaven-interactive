@@ -1,104 +1,77 @@
-# BlockHaven SMP — Luanti scenery + your Minecraft sounds
+# BlockHaven SMP — Chest + Villager Sounds update
 
-## What changed
-This version preserves the **original Q2/Q4 website** (its layout, query charts,
-SQL explanations, what-if simulation, Q&A, and top-bar speaker notes), not the
-later stripped-down redesign.
+This update builds on the **last Luanti Sounds Upgrade** version, preserving the original query explorer, report figures, item simulation, and all-team Speaker notes. Do not replace your original `blockhaven-demo` backup until testing.
 
-- `index.html` and `fun.html` now have an optional **Sounds off/on** button.
-- The uploaded **XP_Old.ogg** plays when you turn sounds on, collect XP, or complete
-  a valid hypothetical trade. The XP particle effect remains.
-- The uploaded **Villager_idle2.ogg** plays when you click the villager on Q2
-  or tap the trader in the sample trade section. Rapid clicks work, with small
-  pitch variation, limited to four simultaneous plays.
-- An **optional** checkbox makes the villager mumble occasionally while Q2
-  is visible (never automatically enabled).
-- The hero/backdrop attempts to show the actual Luanti/Minetest Game
-  `screenshot.png` from GitHub. If the internet/asset server is unavailable,
-  the bundled original voxel-art scene still appears.
-- Three marketplace icons attempt to use Minetest Game's official image files
-  online, falling back to the bundled pixel icons as needed.
-- The original **Speaker notes** button is still present, with intro,
-  ERD, Q2, Q4, and recommendations for all four team members.
+## New features
 
-## Upload to GitHub Pages
+- **Open database chest** available from both `index.html` (Reliable) and `fun.html` (Fun). The Fun page shows a short chest-opening animation; Reliable opens instantly. A real user-supplied chest-opening OGG plays when sounds are enabled.
+- **Six clickable database tables**: Player, Trade, TradeItem, Item, Inventory, Plot. Click a table to learn its fields and its purpose.
+- **Villager sounds cycle** on each tap: idle → accept → hurt1 → hurt3 → repeat, with small pitch changes and limited overlap. Both hurt files are actually MP3 and are named `.mp3` in the repository. A separate death sound is reserved for the TNT Easter egg.
+- **Occasional mumbling** still requires enabling sounds and checking the Q2 checkbox. It only alternates the quieter idle and accept recordings, roughly every 18–31 seconds while the Q2 section is onscreen. Turning sound off stops playing audio and prevents new sounds.
+- **TNT Easter egg**: open the chest, tap **TNT Easter egg**, then tap again within five seconds. The page briefly shakes and displays a fake **404 — WORLD NOT FOUND**, with a **Respawn World** button. No files or database records are deleted and no actual 404 navigation happens. It is deliberately hidden in the chest instead of part of the normal presentation.
+- The optional explosion sound path is `assets/sounds/explosion.ogg`. Because you have not uploaded an explosion sound, the site currently plays a quieter synthesized rumble instead. You can add a permitted file named `explosion.ogg` later without editing JavaScript.
 
-1. Extract the ZIP.
-2. Open the GitHub repository > **Add file > Upload files**.
-3. Upload `index.html`, `fun.html`, the `.css`/`.js` files, `CREDITS.txt`,
-   and **the entire `assets/` folder** (including `assets/sounds/`).
-   GitHub's web uploader can accept an entire directory if you drag the
-   extracted website contents from your desktop file explorer. If the web UI
-   flattens folders, upload the assets separately into folders with their
-   original paths.
-4. Commit. GitHub Pages will redeploy if Pages is already enabled.
-5. Test `index.html` and `fun.html` with sounds enabled, and test the Q4
-   result and sample trade once.
+## GitHub Pages update from Android (easiest)
 
-Keep the old working website unchanged until this new version passes your
-actual browser/audio check. Your original `blockhaven-demo` site is a backup.
+Your experimental repository: `L3gnar/blockhaven-interactive`.
 
-## Add more villager recordings
+1. Download and extract the **PATCH ZIP**.
+2. Open the GitHub repository root and upload these replacement or new files from the extracted patch:
+   - `index.html`, `fun.html`, `sounds.js`, `chest.js`, `chest.css`
+3. Commit. Github will replace matching paths and add the new files.
+4. Open `assets` in your repo. Upload `chest_closed.png` and `chest_open.png`.
+5. Open `assets/sounds`. Upload `chest_open.ogg`, `villager_accept.ogg`, `villager_death.ogg`, `villager_hurt1.mp3`, and `villager_hurt3.mp3`.
+6. Confirm the website shows the chest button, opens the chest, and the sound toggle plays the selected audio. The **old** `xp.ogg` and `villager.ogg` files must still be in `assets/sounds` from the previous version.
+7. Also visit `fun.html` to see the animated chest version.
 
-Add any new permitted files to `assets/sounds/`:
+Do **not** upload the ZIP itself, and do not flatten the sound folder into the repository root. If you upload the **FULL ZIP**, extract it and preserve its existing `assets` and `assets/sounds` paths.
 
-    assets/sounds/villager2.ogg
-    assets/sounds/villager3.ogg
+## Folder layout
 
-In `sounds.js`, replace
+```text
+blockhaven-interactive/
+  index.html
+  fun.html
+  style.css, theme.css, fun.css, luanti.css
+  data.js, app.js, items.js, notes.js, sounds.js, chest.js
+  chest.css
+  assets/
+    chest_closed.png
+    chest_open.png
+    ...previous item icons and landscape...
+    sounds/
+      xp.ogg                   (existing)
+      villager.ogg             (existing idle sound)
+      chest_open.ogg           (new)
+      villager_accept.ogg      (new)
+      villager_death.ogg       (new)
+      villager_hurt1.mp3       (new)
+      villager_hurt3.mp3       (new)
+      explosion.ogg            (optional, user-supplied later)
+```
 
-    const extraVariants = [];
+## Presentation safety and credits
 
-with
+The underlying Q2 and Q4 figures are snapshots from the Minecraft Lovers report, **not live MySQL**. The sample trading quantities and prices remain hypothetical.
 
-    const extraVariants = [
-      'assets/sounds/villager2.ogg',
-      'assets/sounds/villager3.ogg'
-    ];
+Minecraft audio supplied by the user remains subject to its original owners' copyright. Uploading it to a public repository is public redistribution, even for a class project; ensure you have authorization or use a licensed alternative. The chest sprite in this update is original artwork drawn for this website. The Luanti media reference and license guidance remain in `CREDITS.txt` from the previous package.
 
-The next villager click cycles to the next available filename. These variants
-must actually exist to avoid 404 errors. The original `villager.ogg` remains
-in the rotation. Sound playback is OFF by default, so your class will not hear
-unexpected audio until someone explicitly opts in.
 
-## Sound files
+## Final presentation Easter egg (latest update)
 
-- `assets/sounds/xp.ogg`: your uploaded `XP_Old.ogg`
-- `assets/sounds/villager.ogg`: your uploaded `Villager_idle2.ogg`
-- A chest sound was **not** supplied and is **not** simulated in this version.
+This version includes the **two user-provided audio clips**:
+- `assets/sounds/explosion.ogg`: original `Explosion_Old.ogg` (0.84 seconds)
+- `assets/sounds/steve_hurt.ogg`: original `Hurt_Old.ogg` (0.98 seconds)
+- `assets/sounds/finale.ogg`: both clips combined **explosion → 0.22-second pause → Steve hurt** (2.04 seconds)
 
-Modern Chromium/Firefox generally support OGG/Vorbis. If you later need an
-MP3 fallback for some browser, convert your audio to MP3 and add fallback
-handling to `sounds.js`, or use a modern Chromium browser for the demo.
+At the end of the slides, open the website **Speaker notes** button and tap **🧨 End presentation · THE END**. Alternatively, open the database chest and click its TNT Easter egg twice within five seconds. Either starts a visual explosion and (if Sounds are ON) the combined original effects, then shows **404 — WORLD NOT FOUND / THE END / FIN**. Tap **Respawn World** to return. No real 404, navigation, deletion or database change occurs.
 
-## Actual Luanti background notes
+**Sound is OFF by default**. Enable sounds using the top-bar Sounds button first if you want the finale audio. Starting the finale is always manual; it doesn't automatically detect the last PowerPoint/Genially slide. Browser autoplay rules are handled by playing the combined OGG directly from the user's click rather than starting a second file on a timer.
 
-Luanti's engine is open source; individual game media have their own licenses.
-This page links to Minetest Game's public asset repository:
-https://github.com/luanti-org/minetest_game
+### Updating from Android without reuploading everything
 
-Screenshot/source:
-https://github.com/luanti-org/minetest_game/blob/master/screenshot.png
-Media license:
-https://github.com/luanti-org/minetest_game/blob/master/LICENSE.txt
+For an already-published **blockhaven-interactive** site containing the previous chest and villager version, upload the files in the finale PATCH ZIP:
+- Repository root: `index.html`, `fun.html`, `sounds.js`, `chest.js`, `chest.css`, `notes.js` (replace matching filenames).
+- `assets/sounds/` folder: `explosion.ogg`, `steve_hurt.ogg`, `finale.ogg`.
 
-This environment couldn't directly download that asset, so the official
-screenshot is referenced by URL instead of included in the ZIP. The original
-fallback artwork is bundled. For a completely offline Luanti-scenery version,
-download the official screenshot yourself as `assets/luanti_landscape.png`
-and replace the two external `screenshot.png` URLs in `luanti.css` with
-`assets/luanti_landscape.png`. Keep the license attribution in `CREDITS.txt`.
-
-## Rights note for publishing
-
-The two audio recordings were provided by the user. They are Minecraft sounds,
-not Luanti CC-licensed assets. Uploading them to a **public** GitHub repository
-redistributes them; public distribution may require authorization even when
-there is no profit. If in doubt, use the audio files only in an offline local
-version or replace them with suitably licensed sounds before publishing.
-
-## Data note
-
-Q2/Q4 results remain report snapshots, not an active MySQL connection.
-Hypothetical item prices and purchases are teaching examples, never the real
-recorded transactions or balances.
+Do not change your `blockhaven-demo` backup. Test the enhanced site before showing it publicly. Note that your supplied Minecraft clips are copyrighted game audio; noncommercial class use is not automatically permission to redistribute them in a public GitHub Pages repository.
