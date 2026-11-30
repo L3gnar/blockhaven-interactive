@@ -1,0 +1,23 @@
+EXTERNAL LUANTI ASSETS AND AUDIO CREDITS
+=======================================
+The website references scenery and three inventory textures from
+Luanti/Minetest Game's official source repository, with local original pixel
+assets as fallbacks if offline or third-party downloads are unavailable.
+
+Luanti/Minetest Game: https://github.com/luanti-org/minetest_game
+Media license: https://github.com/luanti-org/minetest_game/blob/master/LICENSE.txt
+Minetest Game media: CC BY-SA 3.0 with individual artist credits, see repo.
+Scenery: screenshot.png from repo root.
+Items: default_diamond.png, default_iron_ingot.png, default_book.png
+Texture author details: https://github.com/minetest-game/default
+
+The user provided xp.ogg (original filename XP_Old.ogg) and villager.ogg
+(original filename Villager_idle2.ogg). These are Minecraft sounds and are
+NOT released under the Luanti art license. Uploading them to a public GitHub
+Pages repository redistributes them and may require permission from the
+rightsholders. A noncommercial classroom use does not automatically make
+public redistribution permitted. For a local-only demo keep them offline,
+or replace with appropriately licensed sound effects for public hosting.
+
+Not affiliated with Microsoft, Mojang, or Luanti. All purchase changes are
+JavaScript simulations; the actual team MySQL database is not modified.

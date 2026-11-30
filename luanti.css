@@ -1,0 +1,45 @@
+/* Luanti/Minetest Game scenery linked from its source repository.
+   Original voxel landscape remains as offline fallback.
+   Media attribution: https://github.com/luanti-org/minetest_game/blob/master/LICENSE.txt */
+body{
+  background-color:#121b16;
+  background-image:linear-gradient(180deg,rgba(6,13,10,.80) 0%,rgba(8,17,13,.84) 43%,#0c1712 100%),
+    url('https://raw.githubusercontent.com/luanti-org/minetest_game/master/screenshot.png'),
+    url('assets/voxel_landscape.webp');
+  background-repeat:no-repeat,no-repeat,no-repeat;
+  background-position:center top,center top,center top;
+  background-size:cover,cover,cover;
+  background-attachment:fixed,fixed,fixed;
+}
+.hero{
+  position:relative;border-radius:16px;overflow:hidden;margin-top:22px;
+  background-image:linear-gradient(100deg,rgba(9,18,13,.81) 5%,rgba(12,26,18,.65) 55%,rgba(9,18,13,.50)),
+    url('https://raw.githubusercontent.com/luanti-org/minetest_game/master/screenshot.png'),
+    url('assets/voxel_landscape.webp');
+  background-size:cover,cover,cover;
+  background-repeat:no-repeat;
+  background-position:center,center 45%,center 45%;
+  box-shadow:0 14px 44px #0008, inset 0 0 0 1px #9bd47f52;
+}
+.hero::before{z-index:0!important;border:0!important;}
+.hero>*{position:relative;z-index:1}
+.hero h1,.hero .lead{text-shadow:0 3px 15px #08140a,0 1px 1px #000}
+.metric{background:rgba(16,35,23,.94);}
+.query-shell{border-color:#779567}
+.query-title-row{background-image:linear-gradient(90deg,rgba(75,53,37,.95),rgba(28,52,34,.95)),url('https://raw.githubusercontent.com/luanti-org/minetest_game/master/mods/default/textures/default_wood.png'),url('assets/wood.png');background-size:auto,96px,96px}
+.sim-control,.sim-output{background:linear-gradient(180deg,rgba(38,44,34,.98),rgba(20,34,25,.98))}
+.trade-world{flex-wrap:wrap}
+.trade-villager-mini{border:1px solid #cfa56d;background:#654629;color:#fff4d8;border-radius:5px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.villager-play-area{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:-4px 0 16px;background:rgba(40,52,36,.88);border:1px solid #7e9165;border-radius:9px;padding:12px}
+.villager-play-area button{margin:0}
+.idle-option{color:#edf3e5;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.idle-option input{accent-color:#a8e164;width:17px;height:17px}
+.sound-note{color:#d3e6c9;font-size:12px;margin:0;flex-basis:100%}
+.hmm{animation:grumble .28s ease-in-out}
+@keyframes grumble{0%,100%{transform:rotate(0deg)}30%{transform:rotate(3deg)}70%{transform:rotate(-3deg)}}
+.item-option img{image-rendering:pixelated;filter:drop-shadow(0 2px 2px #0008)}
+#toggleSfx[aria-pressed=true]{background:#38522c;border-color:#a9df7d;color:#fcffec}
+@media(max-width:680px){body{background-attachment:scroll,scroll,scroll}.hero{margin-top:8px}.hero h1{font-size:36px}.villager-play-area{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.hmm{animation:none!important}}
+/* Explicitly hide the villager controls on the Q4 panel. */
+.villager-play-area[hidden]{display:none!important}

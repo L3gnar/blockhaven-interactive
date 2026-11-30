@@ -1,0 +1,15 @@
+
+
+/* Optional fun effects; none of these are needed for the query explorer. */
+.xp-orb { position:fixed; z-index:90; pointer-events:none; width:11px; height:11px;
+  background:#a0f04b; box-shadow: 0 0 0 2px #3a8526, 0 0 15px #b3fb58;
+  top:var(--top); left:var(--left); opacity:1;
+  animation:xp-pop 1050ms ease-out forwards; transform:rotate(45deg); }
+@keyframes xp-pop {
+  0% {opacity:0; transform:translate(0,0) rotate(45deg) scale(.3)}
+  14% {opacity:1; transform:translate(0,-15px) rotate(45deg) scale(1)}
+  78% {opacity:1;}
+  100% {opacity:0; transform:translate(var(--dx),var(--dy)) rotate(310deg) scale(.08)}
+}
+@media (prefers-reduced-motion:reduce) {.xp-orb{animation:none;opacity:0}}
+

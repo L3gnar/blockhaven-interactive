@@ -1,53 +1,48 @@
-window.BLOCKHAVEN_DATA = {
+// Transcribed from the group's uploaded 40-page Minecraft Lovers report.
+// Q2 screenshot on report p.27 shows 20 visible rows; these are NOT a complete export of Trade.
+// Q4 list spans pp.14–15 and contains all 29 reported players.
+window.BLOCKHAVEN_REPORT = {
   q2: [
-    { rank: 1, playerId: 8, username: 'BlockBaron', totalTrades: 24 },
-    { rank: 2, playerId: 7, username: 'CaveCrafter', totalTrades: 21 },
-    { rank: 3, playerId: 5, username: 'EnchantedElla', totalTrades: 21 },
-    { rank: 4, playerId: 3, username: 'DiamondDuke', totalTrades: 20 },
-    { rank: 5, playerId: 1, username: 'CraftKing', totalTrades: 19 },
-    { rank: 6, playerId: 4, username: 'RedstoneRex', totalTrades: 18 },
-    { rank: 7, playerId: 2, username: 'MineMaster', totalTrades: 15 },
-    { rank: 8, playerId: 11, username: 'CreeperCarl', totalTrades: 14 }
-  ],
+    ['BlockBaron',24],['CaveCrafter',21],['EnchantedElla',21],['CraftKing',20],
+    ['RedstoneRex',19],['MineMaster',18],['DiamondDuke',15],['CloudCrafter',14],
+    ['CreeperCarl',14],['OakBuilder',14],['RiverRider',13],['CobbleCasey',12],
+    ['MossyMia',12],['BeeBuddy',10],['DirtDigger',10],['NewbieNora',10],
+    ['PixelPanda',10],['StoneSam',10],['TorchTina',10],['IronWolf',9]
+  ].map(([name, trades]) => ({name, trades})),
   q4: [
-    { rank: 1, playerId: 8, username: 'BlockBaron', coins: 34211 },
-    { rank: 2, playerId: 7, username: 'CaveCrafter', coins: 32191 },
-    { rank: 3, playerId: 5, username: 'EnchantedElla', coins: 31808 },
-    { rank: 4, playerId: 3, username: 'DiamondDuke', coins: 31380 },
-    { rank: 5, playerId: 2, username: 'MineMaster', coins: 24247 },
-    { rank: 6, playerId: 1, username: 'CraftKing', coins: 23013 },
-    { rank: 7, playerId: 6, username: 'IronWolf', coins: 19337 },
-    { rank: 8, playerId: 4, username: 'RedstoneRex', coins: 18841 },
-    { rank: 9, playerId: 13, username: 'MossyMia', coins: 7791 },
-    { rank: 10, playerId: 10, username: 'PixelPanda', coins: 7157 },
-    { rank: 11, playerId: 19, username: 'DirtDigger', coins: 6652 },
-    { rank: 12, playerId: 20, username: 'CobbleCasey', coins: 5293 },
-    { rank: 13, playerId: 16, username: 'TorchTina', coins: 5120 },
-    { rank: 14, playerId: 88883, username: 'Exclude_MaxLimitFive', coins: 5000 },
-    { rank: 14, playerId: 88881, username: 'Exclude_TwoPlots', coins: 5000 },
-    { rank: 14, playerId: 1199, username: 'first_player', coins: 5000 },
-    { rank: 14, playerId: 88882, username: 'Include_ThreePlots', coins: 5000 },
-    { rank: 14, playerId: 99991, username: 'random_player', coins: 5000 },
-    { rank: 14, playerId: 999910, username: 'randomz_player', coins: 5000 },
-    { rank: 20, playerId: 11, username: 'CreeperCarl', coins: 4475 },
-    { rank: 21, playerId: 18, username: 'BeeBuddy', coins: 2994 },
-    { rank: 22, playerId: 15, username: 'RiverRider', coins: 2258 },
-    { rank: 23, playerId: 9, username: 'NewbieNora', coins: 2196 },
-    { rank: 24, playerId: 17, username: 'CloudCrafter', coins: 2046 },
-    { rank: 25, playerId: 12, username: 'OakBuilder', coins: 1563 },
-    { rank: 26, playerId: 992, username: 'ExactFour_Test', coins: 1000 },
-    { rank: 26, playerId: 993, username: 'MaxLimit_Test', coins: 1000 },
-    { rank: 26, playerId: 991, username: 'UnderLimit_Test', coins: 1000 },
-    { rank: 29, playerId: 14, username: 'StoneSam', coins: 594 }
-  ],
-  qa: [
-    { q: 'What does Query 4 do?', a: 'It ranks the current coin balances already stored in the Player table from highest to lowest.' },
-    { q: 'What does RANK() do?', a: 'It assigns positions based on the sort order. If players tie, they share the same rank.' },
-    { q: 'Why use ORDER BY CoinBalance DESC?', a: 'DESC sorts from highest to lowest, which is exactly what we need for finding the richest players.' },
-    { q: 'How do you know Query 4 is correct?', a: 'We verified the top balance separately with MAX(CoinBalance), and it matched BlockBaron’s 34,211.' },
-    { q: 'Does Query 4 recalculate every trade?', a: 'No. It reads the current balance stored in Player. It does not replay every trade transaction.' },
-    { q: 'What does Query 2 do?', a: 'It counts each player’s completed trade participation as a buyer or seller, then ranks the totals.' },
-    { q: 'Why use UNION ALL in Query 2?', a: 'Because a player can appear as a buyer or seller, and we want to count both roles before ranking.' },
-    { q: 'What is one useful recommendation?', a: 'Monitor coin distribution and consider adding more opportunities for earning or spending coins so the economy stays balanced.' }
-  ]
+    ['BlockBaron',34211],['CaveCrafter',32191],['EnchantedElla',31808],
+    ['DiamondDuke',31380],['MineMaster',24247],['CraftKing',23013],
+    ['IronWolf',19337],['RedstoneRex',18841],['MossyMia',7791],
+    ['PixelPanda',7157],['DirtDigger',6652],['CobbleCasey',5293],
+    ['TorchTina',5120],['Exclude_MaxLimitFive',5000],['Exclude_TwoPlots',5000],
+    ['first_player',5000],['Include_ThreePlots',5000],['random_player',5000],
+    ['randomz_player',5000],['CreeperCarl',4475],['BeeBuddy',2994],
+    ['RiverRider',2258],['NewbieNora',2196],['CloudCrafter',2046],
+    ['OakBuilder',1563],['ExactFour_Test',1000],['MaxLimit_Test',1000],
+    ['UnderLimit_Test',1000],['StoneSam',594]
+  ].map(([name, coins]) => ({name, coins})),
+  sql: {
+    q2: `WITH PlayerTrades AS (\n    SELECT BuyerID AS PlayerID, TradeID\n    FROM Trade\n    WHERE Status = 'Completed'\n    UNION ALL\n    SELECT SellerID AS PlayerID, TradeID\n    FROM Trade\n    WHERE Status = 'Completed'\n)\nSELECT p.PlayerID, p.Username,\n       COUNT(pt.TradeID) AS TotalTrades,\n       RANK() OVER (\n           ORDER BY COUNT(pt.TradeID) DESC\n       ) AS TraderRank\nFROM Player p\nLEFT JOIN PlayerTrades pt\n    ON p.PlayerID = pt.PlayerID\nGROUP BY p.PlayerID, p.Username\nORDER BY TotalTrades DESC, p.Username ASC;`,
+    q4: `SELECT\n    PlayerID,\n    Username,\n    CoinBalance,\n    RANK() OVER (\n        ORDER BY CoinBalance DESC\n    ) AS CoinRank\nFROM Player\nORDER BY CoinBalance DESC, Username ASC;`
+  },
+  steps: {
+    q2: [
+      ['WITH PlayerTrades', 'Creates a temporary named result for the rest of this query. It is called a common table expression, or CTE.'],
+      ['BuyerID and SellerID', 'The two sides of a completed trade each represent one participating player.'],
+      ['UNION ALL', 'Stacks buyer rows and seller rows together, keeping both participants in each trade.'],
+      ["WHERE Status = 'Completed'", 'Excludes incomplete trades from the participation counts.'],
+      ['LEFT JOIN', 'Matches participation records to Player, preserving players even when no trade matches.'],
+      ['COUNT and GROUP BY', 'Count the completed trade participations for each player.'],
+      ['RANK()', 'Assign the same rank to tied totals; later ranks can skip numbers.'],
+      ['ORDER BY', 'Show the largest completed-trade totals first, using username to order ties.']
+    ],
+    q4: [
+      ['SELECT', 'Choose the player ID, username, balance, and computed rank to display.'],
+      ['FROM Player', 'The current coin balance is already stored in the Player table.'],
+      ['RANK()', 'Give each player a rank based on coin balance. Tied balances receive the same rank.'],
+      ['ORDER BY CoinBalance DESC', 'Put the highest balances first. DESC means descending.'],
+      ['Username ASC', 'For equal balances, list names alphabetically without changing their rank.'],
+      ['MAX(CoinBalance)', 'An independent check: the largest stored balance is 34,211, the same as the first result.']
+    ]
+  }
 };
